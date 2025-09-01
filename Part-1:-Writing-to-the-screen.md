@@ -1,0 +1,1 @@
+VGA Buffer address: `0xB8000`
