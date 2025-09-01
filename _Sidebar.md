@@ -6,3 +6,4 @@
 
 **Tutorial**
 - [Part 1 - Writing to the screen](https://github.com/eiharun/PinguOS/wiki/Part-1:-Writing-to-the-screen)
+- [Part 2 - Memory Segments, Global Descriptor Table](https://github.com/eiharun/PinguOS/wiki/Part-2:-Memory-Segments,-Global-Descriptor-Table)
