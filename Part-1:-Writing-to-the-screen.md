@@ -14,8 +14,7 @@ Initially the kernel is located on the hard drive. When you start your computer 
 
 GRUB is a bit smarter and will be able to read the second partition and read `/boot/grub/grub.cfg` which contains menu entries about where in the hard drive the operating system kernels exist. It switches the CPU into **protected mode (32 bit)** from **real mode (16 bit)** Then it loads the kernel from there, into memory. And the kernel starts executing...
 
-> TODO: Add graphics
-
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/83ae792b-e544-41e1-bb51-f3843b572723" />
 
 ## Using C++
 
