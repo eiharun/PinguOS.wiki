@@ -10,7 +10,7 @@ Writing a bootloader from scratch would be a BIG task. Instead we can use GRUB w
 
 > Multiboot is a standard that allows a bootloader to load different kernels in a consistent way. We can write a magic number `0x1BADB002` into the header of the kernel to allow GRUB to detect the binary as a multiboot compliant kernel and loads it to memory.
 
-Initially the kernel is located on the hard drive. When you start your computer, the BIOS (or UEFI) will be copied into the memory, and the CPU's Instruction Pointer (IP) is set to the start of memory where the UEFI is located. The UEFI looks into the hard drive specifically the Master Boot Record  (MBR) which is in the first sector of your hard drive. This section is then loaded into memory, after the UEFI. This is the bootloader, in our case, GRUB.
+Initially the kernel is located on the hard drive. When you start your computer it starts executing the BIOS (or UEFI) from the motherboard's ROM. The UEFI looks into the hard drive specifically the Master Boot Record  (MBR) which is in the first sector of your hard drive. This section is then loaded into memory, after the UEFI. This is the bootloader, in our case, GRUB.
 
 GRUB is a bit smarter and will be able to read the second partition and read `/boot/grub/grub.cfg` which contains menu entries about where in the hard drive the operating system kernels exist. It switches the CPU into **protected mode (32 bit)** from **real mode (16 bit)** Then it loads the kernel from there, into memory. And the kernel starts executing...
 
@@ -25,7 +25,7 @@ One advantage of using C++ over C is that it allows us to use object oriented be
     - This is done in [loader.S](https://github.com/eiharun/PinguOS/blob/137c85572eeb2b80078bf42ac637978168f9ce83/loader.S#L16C14-L16C17). A stack size of 2MB is determined and reserved in the .bss section
 2. Calling constructors for any/all static or global objects
     - Normally in Linux or any other operating system, this is already automatically done for you. But since we're writing our own kernel, we need to do it manually.
-    - This is done in [kernel.cpp](https://github.com/eiharun/PinguOS/blob/137c85572eeb2b80078bf42ac637978168f9ce83/kernel.cpp#L13), we get the start and end addresses of where the pointers to object constructors exist. These are run before the main program. We can simply iterate through the addresses and call the constructor function.
+    - This is done in [kernel.cpp](https://github.com/eiharun/PinguOS/blob/137c85572eeb2b80078bf42ac637978168f9ce83/kernel.cpp#L13), we get the start and end addresses of the section containing the pointers to the static/global object constructors. These are run before the main program. We can simply iterate through the addresses and call the constructor function.
 
 ## Printf
 
@@ -35,7 +35,7 @@ In order to write to the screen, we can use a memory mapped i/o (MMIO) device li
 
 VGA text mode buffer address: `0xB8000`
 
-Starting at this address, we can write to the memory, incrementing the pointer to it to write more characters.
+Starting at this address, we can write our characters to the low-byte in memory (high-byte is for colors), incrementing the pointer to it to write more characters.
 
 A basic implementation looks like this:
 ```c++
@@ -52,3 +52,6 @@ void printf(int8_t* string){
 
 I'm not at all experienced with linkers, but ... TODO
 
+>Define memory layout.
+Place sections like .text, .data, .bss.
+Export symbols (start_ctors, etc.).
