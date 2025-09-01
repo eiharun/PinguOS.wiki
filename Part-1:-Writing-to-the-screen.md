@@ -19,9 +19,36 @@ GRUB is a bit smarter and will be able to read the second partition and read `/b
 
 ## Using C++
 
+One advantage of using C++ over C is that it allows us to use object oriented behaviors. However there are a few things that need to be done to enable this.
+
+1. Setting the stack pointer
+    - This is done in [loader.S](https://github.com/eiharun/PinguOS/blob/137c85572eeb2b80078bf42ac637978168f9ce83/loader.S#L16C14-L16C17). A stack size of 2MB is determined and reserved in the .bss section
+2. Calling constructors for any/all static or global objects
+    - Normally in Linux or any other operating system, this is already automatically done for you. But since we're writing our own kernel, we need to do it manually.
+    - This is done in [kernel.cpp](https://github.com/eiharun/PinguOS/blob/137c85572eeb2b80078bf42ac637978168f9ce83/kernel.cpp#L13), we get the start and end addresses of where the pointers to object constructors exist. These are run before the main program. We can simply iterate through the addresses and call the constructor function.
+
 ## Printf
 
-VGA Buffer address: `0xB8000`
+Now we can print something on a VGA display. In [kernel.cpp](https://github.com/eiharun/PinguOS/blob/137c85572eeb2b80078bf42ac637978168f9ce83/kernel.cpp), there is a main function, which is the entry point of the kernel. Within this, `printf` is called. But since we're writing a kernel, we can't rely on dynamically linked libraries (where printf is defined). Instead we must implement our own function.
+
+In order to write to the screen, we can use a memory mapped i/o (MMIO) device like VGA.
+
+VGA text mode buffer address: `0xB8000`
+
+Starting at this address, we can write to the memory, incrementing the pointer to it to write more characters.
+
+A basic implementation looks like this:
+```c++
+void printf(int8_t* string){
+    uint16_t* vga_buffer = (uint16_t*) 0xb8000;
+    for(int i=0; string[i] != '\0'; ++i){
+        vga_buffer[i] = (vga_buffer[i] & 0xFF00) | string[i];
+    }
+}
+```
+
 
 ## Linking
+
+I'm not at all experienced with linkers, but ... TODO
 
