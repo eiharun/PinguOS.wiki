@@ -1,0 +1,8 @@
+**Wiki**
+- [Home](https://github.com/eiharun/PinguOS/wiki)
+
+**Setting up**
+- [Setup instructions](https://github.com/eiharun/PinguOS/wiki/Setup)
+
+**Tutorial**
+- [Part 1 - Writing to the screen](https://github.com/eiharun/PinguOS/wiki/Part-1:-Writing-to-the-screen)
