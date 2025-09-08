@@ -30,10 +30,10 @@ These can be written in C using inline assembly
 
 ## Programmable Interrupt Controller (PIC)
 
-The PIC is an IC that help the CPU out with interrupt requests. For example the keyboard is connected to IRQ01 of the PIC, which we can communicate with through OUT/IN
+The PIC is an IC that help the CPU out with interrupt requests. For example the keyboard is connected to IRQ01 of the PIC, which we can communicate with through OUT/IN and out Ports class in ports.h
 
 TODO
 
-## Referances
+## References
 
 - [PIC](https://en.wikipedia.org/wiki/Programmable_interrupt_controller)
